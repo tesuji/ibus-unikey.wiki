@@ -24,16 +24,31 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 - configure.ac: a shell script
 - Writing Makefile.in?
 
-### automake basics
+### [automake basics](automake-basics)
 
 - Makefile.am language
 
 
-### autoconf advanced
+### [autoconf advanced](autoconf-advanced)
 
+- config.h: Configuration header
+- AC_DEFINE
+- Checking for functions
+- Checking for headers
+- Checking for libraries
+- Other checks
+- Writing new tests
+- Printing messages
+- Cache variables
+- Using external software
+- Package options
+- Formatting the help string
+- Using pkg-config with autoconf
+- The PKG CHECK MODULES macro
+- autoscan
+- Additional m4 macros
 
-
-### automake advanced
+### [automake advanced](automake-advanced)
 
 
 
