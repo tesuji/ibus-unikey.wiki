@@ -15,7 +15,7 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 - Distribution
 - Regenerating *autotools* files: autoreconf
 
-### [autoconf basics](autoconf_basic)
+### [autoconf basics](autoconf-basics)
 
 - configure.ac language
 - Minimal configure.ac
