@@ -1,9 +1,7 @@
-# Autotools Cheatsheet
+# Agenda
 Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/conferences/2016/elc/petazzoni-autotools-tutorial/)
 
-### Agenda
-
-1. [User point of view](Userpoint)
+### [User point of view](Userpoint)
 
 - Using autotools based packages
 - What is configure doing?
@@ -17,7 +15,7 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 - Distribution
 - Regenerating *autotools* files: autoreconf
 
-2. [autoconf basics](autoconf_basic)
+### [autoconf basics](autoconf_basic)
 
 - configure.ac language
 - Minimal configure.ac
@@ -26,16 +24,16 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 - configure.ac: a shell script
 - Writing Makefile.in?
 
-3. automake basics
+### automake basics
 
 - Makefile.am language
 
 
-4. autoconf advanced
+### autoconf advanced
 
 
 
-5. automake advanced
+### automake advanced
 
 
 
