@@ -75,6 +75,8 @@ echo ${has_spawn}
 ```
 
 ### Checking for libraries
+See more in [pkg-config](using-pkg-config-with-autoconf)
+
 ```bash
 AC_SEARCH_LIBS(function, search-libs,
               [action-if-found], [action-if-not-found],
@@ -106,7 +108,21 @@ Result in `ac_cv_search_<function>`
 
 See the *autoconf* manual for details
 
+### Writing new tests
+
+You can create your own tests by pre-processing, compiling or linking small test programs:
+  - Pre-processing test: `AC_PREPROC_IFELSE (input, [action-if-true], [action-if-false])`
+  - Compiling test: `AC_COMPILE_IFELSE (input, [action-if-true], [action-if-false])`
+  - Link test: `AC_LINK_IFELSE (input, [action-if-true], [action-if-false])`
+
+Input should be formatted with `AC_LANG_SOURCE` or `AC_LANG_PROGRAM`
+
+Runtime tests can also be created
+  - Beware, by nature, they cannot work for cross-compilation!
+  - `AC_RUN_IFELSE`
+
 ### Printing messages
+
 `AC_MSG_CHECKING(feature-description)`: Notify the user that configure is checking for a particular feature.
 
 `AC_MSG_RESULT(result-description)`: Notify the user of the results of a check
@@ -133,8 +149,8 @@ When a package uses external software, `--with-<package>=<arg>` and `--without-<
 
 Implemented using the `AC_ARG_WITH` macro.
 ```m4
-AC_ARG_WITH (package, help-string,
-            [action-if-given], [action-if-not-given])
+AC_ARG_WITH(package, help-string,
+           [action-if-given], [action-if-not-given])
 ```
 where
   - `package` gives the name of the option
@@ -142,6 +158,82 @@ where
   - `action-if-given` is executed when the option is used, either positively (`--with`) or negatively (`--without`)
   - `action-if-not-given` is executed when the option is not used 
   - `<arg>` available as `$withval` inside `action-if-given`, `$with_<package>` outside.
+
+### Package options
+
+When a package offers optional features, `--enable-<feature>` and `--disable-<feature>` options are generally offered to control the optional feature.
+
+Implemented using the `AC_ARG_ENABLE` macro.
+```m4
+AC_ARG_ENABLE(feature, help-string,
+              [action-if-given], [action-if-not-given])
+```
+
+Usage very similar to the one of `AC_ARG_WITH`
+
+Value available as `$enableval` inside *action-if-given*, `$enable_<feature>` outside.
+
+### Formatting the help string
+
+To help formatting the help string, autoconf provides the `AS_HELP_STRING` macro
+
+Allows to properly align the different options in the `./configure --help` output
+```m4
+AS_HELP_STRING (left-hand-side, right-hand-side,
+              [indent-column = '26'], [wrap-column = '79'])
+```
+
+### Using pkg-config with autoconf
+
+To find libraries, a much better solution than `AC_SEARCH_LIBS` is to use **pkg-config**
+
+pkg-config is a database of small text files, using the `.pc` extension, describing how to use a given library
+  - installed in `usr/lib/pkgconfig` on most systems
+  - installed by most modern libraries
+
+The `pkg-config` command line tool allows to query this database for the compiler and linker flags needed to use a given library.
+
+The `PKG_CHECK_MODULES` *autoconf* macro allows to query the pkg-config database.
+
+### The PKG CHECK MODULES macro
+
+Syntax:
+```m4
+PKG_CHECK_MODULES(prefix, list-of-modules,
+                  action-if-found, action-if-not-found)
+```
+
+`prefix` will be used to create the `<prefix>_CFLAGS` and `<prefix>_LIBS` variables
+  - Contain the pre-processor and linker flags to use the libraries listed in `list-of-modules`
+  - Are already `AC_SUBST`ed, so can be used directly in `Makefile.am`
+
+`list-of-modules` is one or several pkg-config libraries
+  - Can contain version specifiers, such as `foo >= 3 bar baz <= 4`
+
+Will exit with a failure if one of the dependencies is missing.
+
+### autoscan
+
+`autoscan` is a program provided together with `autoconf`
+
+Scans the source tree in the current directory (or the one passed as argument)
+
+From that, `autoscan`:
+  - Searches the source files for common portability problems
+  - Checks for incompleteness of the `configure.ac` file, if any
+  - Generates `configure.scan`, which can be used as a preliminary `configure.ac`
+
+### Additional m4 macros
+
+The core `autoconf` macros are installed in `/usr/share/autoconf/autoconf/`
+
+Additional macros can be installed by other packages in `/usr/share/aclocal`
+  - Examples: 'pkg.m4' (for pkg-config), 'gpg-error.m4', 'iconv.m4', etc.
+
+The **GNU Autoconf Archive** is a collection of more than 500 macros for `autoconf`
+  - http://www.gnu.org/software/autoconf-archive/
+  - Example: `AX_C_LONG_LONG`, Provides a test for the existence of the long long int type and defines `HAVE_LONG_LONG` if it is found.
+
 
 
 
