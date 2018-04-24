@@ -2,7 +2,7 @@
 Welcome to the ibus-unikey wiki!
 
 * [Downloads](https://github.com/lzutao/ibus-unikey/wiki/Downloads)
-* [Bug report](https://github.com/lzutao/ibus-unikey/wiki/BugReport)
+* [Bug report](https://github.com/lzutao/ibus-unikey/issues)
 * Code license: [GPL-3.0](http://www.gnu.org/licenses/gpl-3.0.html)
 
 ## Document
@@ -59,5 +59,3 @@ Welcome to the ibus-unikey wiki!
 * [ibus-kmfl](http://kmfl.sourceforge.net/)
 
 ### Groups
-* [Users' group](http://groups.google.com/group/ibus-user)
-* [Developers' group](http://groups.google.com/group/ibus-devel)
