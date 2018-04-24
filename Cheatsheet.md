@@ -1,7 +1,7 @@
 # Agenda
 Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/conferences/2016/elc/petazzoni-autotools-tutorial/)
 
-### [User point of view](Userpoint)
+### [User point of view](User-point-of-view)
 
 - Using autotools based packages
 - What is configure doing?
