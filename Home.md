@@ -6,7 +6,7 @@ Welcome to the ibus-unikey wiki!
 * Code license: [GPL-3.0](http://www.gnu.org/licenses/gpl-3.0.html)
 
 ## Document
-* [Autotools Cheatsheet](Autotools-Cheatsheet)
+* [Autotools Cheatsheet](Autotools-Tutorial)
 * [IBus 1.5 API References](http://ibus.github.io/docs/ibus-1.5/index.html)
 * [IBus 1.4 API References (Old version)](http://ibus.github.io/docs/ibus-1.4/index.html)
 
