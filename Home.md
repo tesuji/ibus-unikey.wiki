@@ -1,12 +1,12 @@
 # ![](https://raw.githubusercontent.com/lzutao/ibus-unikey/master/icons/ibus-unikey.png) IBus-Unikey IME for Linux / Unix OS #
 Welcome to the ibus-unikey wiki!
 
-* [Downloads](https://github.com/lzutao/ibus-unikey/wiki/Downloads)
+* [Downloads](Downloads)
 * [Bug report](https://github.com/lzutao/ibus-unikey/issues)
 * Code license: [GPL-3.0](http://www.gnu.org/licenses/gpl-3.0.html)
 
 ## Document
-* [Autotools Cheatsheet](Cheatsheet)
+* [Autotools Cheatsheet](Autotools-Cheatsheet)
 * [IBus 1.5 API References](http://ibus.github.io/docs/ibus-1.5/index.html)
 * [IBus 1.4 API References (Old version)](http://ibus.github.io/docs/ibus-1.4/index.html)
 
