@@ -23,41 +23,66 @@ make install
 
 Installs what has been built.
 
+### What is configure doing?
+
+![what configure does](autotools_does.png)
+
 ### Standard Makefile targets
 
-- `all`, builds everything. The default target.
-- `install`, installs everything that should be installed.
-- `install-strip`, same as `install`, but then strips debugging symbols
-- `uninstall`
-- `clean`, remove what was built
-- `distclean`, same as `clean`, but also removes the generated autotools files
-- `check`, run the test suite
-- `installcheck`, check the installation
-- `dist`, create a tarball
+`all`, builds everything. The default target.
+
+`install`, installs everything that should be installed.
+
+`install-strip`, same as `install`, but then strips debugging symbols
+
+`uninstall`
+
+`clean`, remove what was built
+
+`distclean`, same as `clean`, but also removes the generated autotools files
+
+`check`, run the test suite
+
+`installcheck`, check the installation
+
+`dist`, create a tarball
 
 ### Standard filesystem hierarchy
 
-- `prefix`, defaults to `/usr/local`
+`prefix`, defaults to `/usr/local`
   + `exec-prefix`, defaults to `prefix`
     + `bindir`, for programs, defaults to `exec-prefix/bin`
     + `libdir`, for libraries, defaults to `exec-prefix/lib`
-- `includedir`, for headers, defaults to `prefix/include`
-- `datarootdir`, defaults to `prefix/share`
+
+`includedir`, for headers, defaults to `prefix/include`
+
+`datarootdir`, defaults to `prefix/share`
   + `datadir`, defaults to `datarootdir`
   + `mandir`, for man pages, defaults to `datarootdir/man`
   + `infodir`, for info documents, defaults to `datarootdir/info`
-- `--<option>` available for each of them
+
+`sysconfdir`, for configuration files, defaults to `prefix/etc`
+
+`--<option>` available for each of them
   + E.g: `./configure --prefix=~/sys/`
 
 ### Standard configuration variables
-- `CC`, C compiler command
-- `CFLAGS`, C compiler flags
-- `CXX`, C++ compiler command
-- `CXXFLAGS`, C++ compiler flags
-- `LDFLAGS`, linker flags
-- `CPPFLAGS`, C/C++ preprocessor flags
-- `and` many more, see `./configure --help`
-- E.g: `./configure CC=arm-linux-gcc`
+
+`CC`, C compiler command
+
+`CFLAGS`, C compiler flags
+
+`CXX`, C++ compiler command
+
+`CXXFLAGS`, C++ compiler flags
+
+`LDFLAGS`, linker flags
+
+`CPPFLAGS`, C/C++ preprocessor flags
+
+`and` many more, see `./configure --help`
+
+E.g: `./configure CC=arm-linux-gcc`
 
 ### System types: build, host, target
 
@@ -74,7 +99,18 @@ Corresponding `--build`, `--host` and `--target` configure options.
 
 Arguments to these options are configuration names, also called *system tuples*
 
+### Cross-compilation
+
+By default, *autotools* will guess the **host** machine as being the current machine
+
+To cross-compile, it must be overridden by passing the `--host` option with the appropriate *configuration name*
+
+By default, *autotools* will try to use the cross-compilation tools that use the *configuration name* as their prefix.
+
+If not, the variables `CC`, `CXX`, `LD`, `AR`, etc. can be used to point to the cross-compilation tools.
+
 ### Out of tree build
+
 *autotools* support out of tree compilation by default
 
 Consists in doing the build in a directory separate from the source directory
@@ -135,6 +171,32 @@ Some auxilliary tools like `autoheader` or `aclocal` are also used
 Generated files (`configure`, `Makefile.in`, `Makefile`) should not be modified.
   - Reading them is also very difficult. Read the real source instead!
 
+### Overall organization
+
+![autoreconf](autoreconf.png)
+
+### Cache variables
+
+Each test done by a `configure.ac` script is associated with a *cache variable*
+
+The list of such variables and their values is visible in `config.log`:
+```bash
+## ---------------- ##
+## Cache variables. ##
+## ---------------- ##
+ac_cv_build=x86_64-unknown-linux-gnu
+ac_cv_c_compiler_gnu=yes
+[...]
+ac_cv_path_SED=/bin/sed
+```
+
+If the autodetected value is not correct for some reason, you can override any of these variables in the environment:
+```bash
+$ ac_cv_path_SED=/path/to/sed ./configure
+```
+
+This is sometimes useful when cross-compiling, since some tests are not always cross-compilation friendly.
+
 ### Distribution
 
 In general:
@@ -143,9 +205,9 @@ In general:
 
 There are some exceptions (like tarballs not having pre-generated `configure/Makefile.in`)
 
-Do not version control generated files!
+Do NOT version control generated files!
 
-### Regenerating *autotools* files: autoreconf
+### Regenerating autotools files: autoreconf
 
 To generate all the files used by *autotools*, you could call `automake`, `autoconf`, `aclocal`, `autoheader`, etc. manually.
   - But it is not very easy and efficient.
