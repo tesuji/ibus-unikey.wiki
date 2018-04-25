@@ -10,7 +10,7 @@
   - [System types: build, host, target](user-point-of-view#system-types-build-host-target)
   - [Cross-compilation](user-point-of-view#cross-compilation)
   - [Out of tree build](user-point-of-view#out-of-tree-build)
-  - [--prefix or DESTDIR ?](user-point-of-view#--prefix-or-destdir)
+  - [--prefix or DESTDIR ?](user-point-of-view#--prefix-or-destdir-)
   - [autotools: autoconf and automake](user-point-of-view#autotools-autoconf-and-automake)
   - [Overall organization](user-point-of-view#overall-organization)
   - [Cache variables](user-point-of-view#cache-variables)
