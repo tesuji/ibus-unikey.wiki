@@ -1,4 +1,6 @@
-# ![](https://raw.githubusercontent.com/lzutao/ibus-unikey/master/icons/ibus-unikey.png) IBus-Unikey IME for Linux
+![](https://raw.githubusercontent.com/lzutao/ibus-unikey/master/icons/ibus-unikey.png)
+
+# IBus-Unikey IME for Linux
 Welcome to the ibus-unikey wiki!
 
 * [Downloads](Downloads)
