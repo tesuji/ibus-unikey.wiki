@@ -1,8 +1,6 @@
-# User point of view
-
 ### Using autotools based packages
 
-The basic steps to build an autotools based software component are:
+The basic steps to build an *autotools* based software component are:
 
 1. Configuration
 ```bash
