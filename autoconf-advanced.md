@@ -89,7 +89,7 @@ Tries first with no library, and then with the different libraries in `search-li
 
 If a library is found, `-llibrary` is prepended to the `LIBS` variable, so programs will be linked against it. `action-if-found` is executed.
 
-If not, `action-if-not-found` is executed 
+If not, `action-if-not-found` is executed
 
 `other-libraries` allows to pass additional `-l<foo>` arguments that may be needed for the link test to succeed.
 
@@ -156,7 +156,7 @@ where
   - `package` gives the name of the option
   - `help-string` is the help text, visible in ./configure --help
   - `action-if-given` is executed when the option is used, either positively (`--with`) or negatively (`--without`)
-  - `action-if-not-given` is executed when the option is not used 
+  - `action-if-not-given` is executed when the option is not used
   - `<arg>` available as `$withval` inside `action-if-given`, `$with_<package>` outside.
 
 ### Package options
@@ -195,7 +195,7 @@ The `pkg-config` command line tool allows to query this database for the compile
 
 The `PKG_CHECK_MODULES` *autoconf* macro allows to query the pkg-config database.
 
-### The PKG CHECK MODULES macro
+### The PKG_CHECK_MODULES macro
 
 Syntax:
 ```m4

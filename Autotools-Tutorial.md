@@ -20,12 +20,12 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 
 ### [autoconf basics](autoconf-basics)
 
-- [configure.ac language](autoconf-basics#configure-ac-language)
-- [Minimal configure.ac](autoconf-basics#minimal-configure-ac)
+- [configure.ac language](autoconf-basics#configureac-language)
+- [Minimal configure.ac](autoconf-basics#minimal-configureac)
 - [Checking for basic programs](autoconf-basics#checking-for-basic-programs)
 - [AC_CONFIG_FILES](autoconf-basics#ac_config_files)
-- [configure.ac: a shell script](autoconf-basics#configure-ac-a-shell-script)
-- [Writing Makefile.in?](autoconf-basics#writing-makefile-in)
+- [configure.ac: a shell script](autoconf-basics#configureac-a-shell-script)
+- [Writing Makefile.in?](autoconf-basics#writing-makefilein)
 
 ### [automake basics](automake-basics)
 
@@ -51,7 +51,7 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 - [Package options](autoconf-advanced#package-options)
 - [Formatting the help string](autoconf-advanced#formatting-the-help-string)
 - [Using pkg-config with autoconf](autoconf-advanced#using-pkg-config-with-autoconf)
-- [The PKG CHECK MODULES macro](autoconf-advanced#the-pkg-check-modules-macro)
+- [The PKG_CHECK_MODULES macro](autoconf-advanced#the_pkg_check-modules-macro)
 - [autoscan](autoconf-advanced#autoscan)
 - [Additional m4 macros](autoconf-advanced#additional-m4-macros)
 
