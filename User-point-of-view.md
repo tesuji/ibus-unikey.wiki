@@ -45,7 +45,7 @@ Installs what has been built.
 
 `dist`, create a tarball
 
-### Standard filesystem hierarchy
+### Standard directory names
 
 `prefix`, defaults to `/usr/local`
   + `exec-prefix`, defaults to `prefix`
@@ -63,6 +63,10 @@ Installs what has been built.
 
 `--<option>` available for each of them
   + E.g: `./configure --prefix=~/sys/`
+
+**References**:
+- [Variables for Installation Directories](https://www.gnu.org/prep/standards/html_node/Directory-Variables.html#Directory-Variables)
+- [The Uniform Naming Scheme](https://www.gnu.org/software/automake/manual/html_node/Uniform.html)
 
 ### Standard configuration variables
 

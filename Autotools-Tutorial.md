@@ -6,7 +6,7 @@ Based on Thomas Petazzoni's [GNU Autotools: a tutorial](https://bootlin.com/pub/
 - [Using autotools based packages](user-point-of-view#using-autotools-based-packages)
 - [What is configure doing?](user-point-of-view#what-is-configure-doing)
 - [Standard Makefile targets](user-point-of-view#standard-makefile-targets)
-- [Standard filesystem hierarchy](user-point-of-view#standard-filesystem-hierarchy)
+- [Standard directory names](user-point-of-view#standard-directory-names)
 - [Standard configuration variables](user-point-of-view#standard-configuration-variables)
 - [System types: build, host, target](user-point-of-view#system-types-build-host-target)
 - [Cross-compilation](user-point-of-view#cross-compilation)
